@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+<Document>
+<Style id="westernCityStyle">
+      <IconStyle>
+        <color>ffff7700</color>
+        <scale>1.1</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <color>ffffaa55</color>
+        <scale>1.0</scale>
+      </LabelStyle>
+    </Style>
+
+<!-- 1.ExtendedData-->
+    <Placemark>
+      <name>Budapest</name>
+      <ExtendedData>
+        <Data name="country"><value>Hungary</value></Data>
+        <Data name="population"><value>1.75 million</value></Data>
+        <Data name="currency"><value>HUF (Forint)</value></Data>
+      </ExtendedData>
+      <Point>
+        <coordinates>19.0402,47.4979,0</coordinates>
+      </Point>
+    </Placemark>
+<!-- 2. 放大到该国范围时出现的 3 个城市（示例展示其中 1 个，其余 2 个同理） -->
+    <Folder>
+      <name>Other Cities in Country</name>
+      <Region>
+        <LatLonAltBox>
+          <north>49.0</north>
+          <south>45.5</south>
+          <east>23.0</east>
+          <west>16.0</west>
+        </LatLonAltBox>
+        <Lod>
+          <minLodPixels>256</minLodPixels>
+          <maxLodPixels>-1</maxLodPixels>
+        </Lod>
+      </Region>
+      <Placemark>
+        <name>Debrecen</name>
+        <Point><coordinates>21.6273,47.5316,0</coordinates></Point>
+      </Placemark>
+      <!-- 此处再加另外 2 个城市的 Placemark -->
+    </Folder>
+
+<!-- 3.动画-->
+<Placemark>
+      <name>River Flow Animation</name>
+      <Style>
+        <IconStyle>
+          <Icon><href>http://maps.google.com/mapfiles/kml/shapes/track.png</href></Icon>
+        </IconStyle>
+      </Style>
+      <gx:Track>
+        <gx:coord>19.0402 47.4979 0</gx:coord>
+        <when>2026-01-01T00:00:00Z</when>
+        <gx:coord>18.8500 47.7800 0</gx:coord>
+        <when>2026-01-01T06:00:00Z</when>
+        <gx:coord>18.7300 47.9500 0</gx:coord>
+        <when>2026-01-01T12:00:00Z</when>
+      </gx:Track>
+    </Placemark>
+</Document>
+
+<!--  4.<TimeSpan> 动画 -->
+    <Placemark>
+      <name>1950-1980 Core Area</name>
+      <TimeSpan>
+        <begin>1950</begin>
+        <end>1980</end>
+      </TimeSpan>
+      <Style>
+        <PolyStyle>
+          <color>800000ff</color>
+          <fill>1</fill>
+          <outline>1</outline>
+        </PolyStyle>
+        <LineStyle>
+          <color>ff0000ff</color>
+          <width>2</width>
+        </LineStyle>
+      </Style>
+      <Polygon>
+        <tessellate>1</tessellate>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              21.60,47.52,0
+              21.64,47.52,0
+              21.64,47.55,0
+              21.60,47.55,0
+              21.60,47.52,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>1980-2005 Expanded Area</name>
+      <TimeSpan>
+        <begin>1980</begin>
+        <end>2005</end>
+      </TimeSpan>
+      <Style>
+        <PolyStyle>
+          <color>8000ff00</color>
+          <fill>1</fill>
+          <outline>1</outline>
+        </PolyStyle>
+        <LineStyle>
+          <color>ff00ff00</color>
+          <width>2</width>
+        </LineStyle>
+      </Style>
+      <Polygon>
+        <tessellate>1</tessellate>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              21.58,47.50,0
+              21.66,47.50,0
+              21.66,47.57,0
+              21.58,47.57,0
+              21.58,47.50,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>2005-2026 Modern Area</name>
+      <TimeSpan>
+        <begin>2005</begin>
+        <end>2026</end>
+      </TimeSpan>
+      <Style>
+        <PolyStyle>
+          <color>80ff0000</color>
+          <fill>1</fill>
+          <outline>1</outline>
+        </PolyStyle>
+        <LineStyle>
+          <color>ffff0000</color>
+          <width>2</width>
+        </LineStyle>
+      </Style>
+      <Polygon>
+        <tessellate>1</tessellate>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              21.55,47.48,0
+              21.69,47.48,0
+              21.69,47.59,0
+              21.55,47.59,0
+              21.55,47.48,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+
+<!--  5.network -->
+<NetworkLink>
+      <name>Philadelphia Houses (Auto Refresh)</name>
+	<visibility>1</visibility>
+      <refreshVisibility>0</refreshVisibility>
+      <flyToView>0</flyToView>
+      <Link>
+        <href>philadelphia/myHouses.kml</href>
+        <refreshMode>onInterval</refreshMode>
+        <refreshInterval>10</refreshInterval>
+      </Link>
+    </NetworkLink>
+
+<!--  6.模板组织气泡内容-->
+<Style id="infoTemplate">
+  <BalloonStyle>
+    <text><![CDATA[
+      <b>$[name]</b><br/>
+      年份：$[year]
+    ]]></text>
+  </BalloonStyle>
+</Style>
+<Placemark>
+  <name>Debrecen</name>
+  <styleUrl>#infoTemplate</styleUrl>
+  <ExtendedData>
+    <Data name="year"><value>2025</value></Data>
+  </ExtendedData>
+  <Point><coordinates>21.6244,47.5316,0</coordinates></Point>
+</Placemark>
+
+<!--  7.ScreenOverlay-->
+<ScreenOverlay id="authorNameOverlay">
+      <name>Author Name</name>
+      <Icon>
+        <href>my_name.png</href>
+      </Icon>
+      <!-- Anchor at bottom-right (1, 0) of the image, placed near bottom-right of screen -->
+      <overlayXY x="1" y="0" xunits="fraction" yunits="fraction"/>
+      <screenXY x="0.99" y="0.02" xunits="fraction" yunits="fraction"/>
+      <size x="0" y="0" xunits="fraction" yunits="fraction"/>
+    </ScreenOverlay>
+</kml>
