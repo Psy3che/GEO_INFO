@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Debrecen KML Test</name>
+
+    <!-- 1. 三大生活点位共享样式：自定义图标放大2倍 + 浅蓝标签 + 气泡红字 -->
+    <Style id="myLifeStyle">
+      <IconStyle>
+        <scale>2</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <color>ffffaa00</color>
+      </LabelStyle>
+      <BalloonStyle>
+        <text><![CDATA[
+          <h3>$[name]</h3>
+          <p style="color:red;">$[description]</p>
+        ]]></text>
+      </BalloonStyle>
+    </Style>
+
+    <!-- 仅用于其中一个地标的特殊气泡背景色样式 -->
+    <Style id="specialBalloonBg">
+      <IconStyle>
+        <scale>2</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <color>ffffaa00</color>
+      </LabelStyle>
+      <BalloonStyle>
+        <bgColor>ffccf5ff</bgColor>
+        <text><![CDATA[
+          <h3>$[name]</h3>
+          <p style="color:red;">$[description]</p>
+        ]]></text>
+      </BalloonStyle>
+    </Style>
+
+    <!-- 2. 3D 建筑样式：绿边 + 黄面 + 标签样式 -->
+    <Style id="buildingNormal">
+      <LineStyle>
+        <color>ff00ff00</color>
+        <width>2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>ff00ffff</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <LabelStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+      </LabelStyle>
+    </Style>
+
+    <!-- 鼠标悬停（高亮）时的 3D 建筑样式：标签放大 + 换颜色 -->
+    <Style id="buildingHighlight">
+      <LineStyle>
+        <color>ff00ff00</color>
+        <width>2</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>ff00ffff</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+      <LabelStyle>
+        <color>ff00a5ff</color>
+        <scale>2.0</scale>
+      </LabelStyle>
+    </Style>
+
+    <StyleMap id="buildingStyleMap">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#buildingNormal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#buildingHighlight</styleUrl>
+      </Pair>
+    </StyleMap>
+
+    <!-- 3. My life 文件夹：住所、买食物的商店、火车站 -->
+    <Folder>
+      <name>My life</name>
+
+      <Placemark id="living_place">
+        <name>Living Place</name>
+        <Snippet>Test</Snippet>
+        <styleUrl>#specialBalloonBg</styleUrl>
+        <description>My living place in Debrecen.</description>
+        <Point>
+          <coordinates>21.6222,47.5316,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Food Shop</name>
+        <styleUrl>#myLifeStyle</styleUrl>
+        <description><![CDATA[
+          <p>Shop where I buy food in Debrecen.</p>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Good_Food_Display_-_NCI_Visuals_Online.jpg/320px-Good_Food_Display_-_NCI_Visuals_Online.jpg" width="120" alt="Food shop"/>
+          <br/>
+          <a href="https://www.openstreetmap.org">More info webpage</a>
+        ]]></description>
+        <Point>
+          <coordinates>21.6250,47.5330,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>Railway Station</name>
+        <styleUrl>#myLifeStyle</styleUrl>
+        <description>Debrecen Railway Station.</description>
+        <Point>
+          <coordinates>21.6365,47.5236,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+
+    <!-- 4. 德布勒森 3D 建筑（带气泡链接 + 悬停变色变大标签） -->
+    <Placemark>
+      <name>3D Building</name>
+      <styleUrl>#buildingStyleMap</styleUrl>
+      <description><![CDATA[
+        <p>3D building in Debrecen.</p>
+        <p><a href="#living_place;flyto">Go to my living place in Debrecen</a></p>
+      ]]></description>
+      <Polygon>
+        <extrude>1</extrude>
+        <altitudeMode>relativeToGround</altitudeMode>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              21.6270,47.5300,30
+              21.6282,47.5300,30
+              21.6282,47.5310,30
+              21.6270,47.5310,30
+              21.6270,47.5300,30
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+
+    <!-- 5. 屏幕底部居中网络图片 -->
+    <ScreenOverlay>
+      <name>Bottom Center Banner</name>
+      <Icon>
+        <href>https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Debrecen_Reformatus_Nagytemplom.jpg/320px-Debrecen_Reformatus_Nagytemplom.jpg</href>
+      </Icon>
+      <overlayXY x="0.5" y="0" xunits="fraction" yunits="fraction"/>
+      <screenXY x="0.5" y="0" xunits="fraction" yunits="fraction"/>
+      <size x="160" y="90" xunits="pixels" yunits="pixels"/>
+    </ScreenOverlay>
+
+  </Document>
+</kml>
